@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page étudiants</title>
+  </head>
+  <body class="font-mono">
+    <h1 class="flex mx-10 my-2 text-gray-400">
+      <a href="/pageAccueil.html">Accueil</a>
+      <span class="text-black cursor-not-allowed">/Gérer les étudiants</span>
+    </h1>
+
+    <!--div bouton-->
+    <div
+      class="flex flex-col lg:flex-row items-center justify-between gap-6 mx-4 md:mx-10 mt-5 mb-10"
+    >
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <!--bouton ajouter-->
+        <button
+          class="btnAccueil w-28 h-10 text-white bg-blue-400 rounded-md transition-colors duration-300 hover:bg-blue-600"
+        >
+          Ajout
+        </button>
+
+        <!--bouton explorer : mène vers la liste des étudiants-->
+        <button
+          class="btnListeEtudiants w-28 h-10 text-white bg-yellow-400 rounded-md transition-colors duration-300 hover:bg-yellow-500"
+        >
+          Explorer >
+        </button>
+
+        <!--bouton enregistrer-->
+        <button
+          class="w-36 h-10 text-white bg-emerald-400 rounded-md transition-colors duration-300 hover:bg-emerald-600"
+        >
+          Enregistrer
+        </button>
+      </div>
+
+      <!--formulaire de recherche-->
+      <form
+        action=""
+        class="flex items-center w-full max-w-[400px] h-10 overflow-hidden border border-black rounded-lg shadow-sm"
+      >
+        <!--zone de saisie de recherche-->
+        <input
+          type="search"
+          placeholder="rechercher..."
+          class="flex-1 h-full px-3 min-w-0 outline-none"
+        />
+
+        <!--bouton rechercher-->
+        <button
+          type="submit"
+          class="flex items-center justify-center w-16 h-full cursor-pointer border-l border-black bg-white duration-300 hover:bg-emerald-300"
+        >
+          <img src="/assets/chercher.png" alt="" class="w-5" />
+        </button>
+      </form>
+
+      <!--div de trie-->
+      <div class="px-3 py-1.5 border border-blue-500 rounded-md bg-white">
+        <label for="idTrie" class="font-medium">Trier</label>
+        <select
+          name="menuTrie"
+          id="idTrie"
+          class="cursor-pointer bg-transparent outline-none"
+        >
+          <option value="Tous">Tous</option>
+          <option value="Niveau">Niveau</option>
+        </select>
+      </div>
+    </div>
+
+    <!--div contenant la liste des étudiants à gérer-->
+    <div
+      class="max-h-[50vh] mx-10 mt-20 px-4 py-4 overflow-x-auto overflow-y-auto rounded-lg shadow-sm shadow-slate-400"
+    >
+      <table class="min-w-full min-h-full text-left">
+        <!--en-tête du tableau de liste-->
+        <tr class="w-full h-11 text-white table-fixed bg-emerald-500">
+          <th class="px-2.5">Action</th>
+          <th>Matricule</th>
+          <th>Etudiants</th>
+          <th>Niveau</th>
+          <th>Contact</th>
+          <th>Adresse</th>
+          <th>Date d'ajout</th>
+          <th class="pr-2.5">Dernier mise à jour</th>
+        </tr>
+
+        <!--corps du tableau de liste-->
+        <tr class="h-11 text-center">
+          <!--action-->
+          <td class="flex items-center w-full py-2 pl-1 pr-5 mr-3.5">
+            <button
+              type="reset"
+              class="w-12 h-9 px-2 bg-blue-400 hover:bg-blue-500"
+            >
+              <img src="/assets/eye.svg" alt="" class="w-5 mx-auto" />
+            </button>
+
+            <button
+              type="button"
+              class="w-12 h-9 px-2 ml-4 bg-yellow-400 hover:bg-yellow-500"
+            >
+              <img src="/assets/pencil.svg" class="w-5 mx-auto" />
+            </button>
+
+            <button class="w-12 h-9 px-2 ml-4 bg-red-400 hover:bg-red-500">
+              <img src="/assets/trash-can.svg" class="w-5 mx-auto" />
+            </button>
+          </td>
+
+          <!--matricule-->
+          <td>
+            <input
+              type="text"
+              name="matricule"
+              class="px-2 py-1 mr-4"
+              value="001-STG"
+              readonly
+              required
+            />
+          </td>
+
+          <!--étudiant-->
+          <td>
+            <div>
+              <!--input de nom-->
+              <input
+                type="text"
+                name="nom"
+                class="px-1 py-1 mr-4"
+                value="ANDRIANTOAVINA"
+                readonly
+                required
+              />
+
+              <!--input de prénom-->
+              <input
+                type="text"
+                name="prenom"
+                class="px-1 py-1 mr-4 text-gray-500"
+                value="Andry "
+                readonly
+                required
+              />
+            </div>
+          </td>
+
+          <!--niveau-->
+          <td>
+            <input
+              type="text"
+              name="niveau"
+              class="px-2 py-1 mr-4"
+              value="A1"
+              readonly
+              required
+            />
+          </td>
+
+          <!--contact-->
+          <td>
+            <div>
+              <!--input téléphone-->
+              <input
+                type="text"
+                name="adresse"
+                class="px-2 py-1 mr-4"
+                value="034 11 456 78"
+                readonly
+                required
+              />
+
+              <!--input email-->
+              <input
+                type="text"
+                name="email"
+                class="px-1 py-1 mr-10 text-sm text-blue-500"
+                value="andry.toavina@gmail.com"
+                readonly
+                required
+              />
+            </div>
+          </td>
+
+          <!--adresse-->
+          <td>
+            <input
+              type="text"
+              name="adresse"
+              class="px-1 py-1 mr-4"
+              value="Lot II M 45 Antanimena"
+              readonly
+              required
+            />
+          </td>
+
+          <!--date d'ajout-->
+          <td>
+            <input
+              type="datetime-local"
+              name="dateAjout"
+              class="px-2 py-1 mr-4"
+              readonly
+              required
+            />
+          </td>
+
+          <!--date de mise à jour-->
+          <td>
+            <input
+              type="datetime-local"
+              name="dateMAJ"
+              class="px-2 py-1 mr-4"
+              readonly
+              required
+            />
+          </td>
+        </tr>
+
+        <!--corps du tableau de liste-->
+        <tr class="h-11 text-center">
+          <!--action-->
+          <td class="flex items-center w-full py-2 pl-1 pr-5 mr-3.5">
+            <button
+              type="reset"
+              class="w-12 h-9 px-2 bg-blue-400 hover:bg-blue-500"
+            >
+              <img src="/assets/eye.svg" alt="" class="w-5 mx-auto" />
+            </button>
+
+            <button
+              type="button"
+              class="w-12 h-9 px-2 ml-4 bg-yellow-400 hover:bg-yellow-500"
+            >
+              <img src="/assets/pencil.svg" class="w-5 mx-auto" />
+            </button>
+
+            <button class="w-12 h-9 px-2 ml-4 bg-red-400 hover:bg-red-500">
+              <img src="/assets/trash-can.svg" class="w-5 mx-auto" />
+            </button>
+          </td>
+
+          <!--matricule-->
+          <td>
+            <input
+              type="text"
+              name="matricule"
+              class="px-2 py-1 mr-4"
+              value="001-STG"
+              readonly
+              required
+            />
+          </td>
+
+          <!--étudiant-->
+          <td>
+            <div>
+              <!--input de nom-->
+              <input
+                type="text"
+                name="nom"
+                class="px-1 py-1 mr-4"
+                value="ANDRIANTOAVINA"
+                readonly
+                required
+              />
+
+              <!--input de prénom-->
+              <input
+                type="text"
+                name="prenom"
+                class="px-1 py-1 mr-4 text-gray-500"
+                value="Andry "
+                readonly
+                required
+              />
+            </div>
+          </td>
+
+          <!--niveau-->
+          <td>
+            <input
+              type="text"
+              name="niveau"
+              class="px-2 py-1 mr-4"
+              value="A1"
+              readonly
+              required
+            />
+          </td>
+
+          <!--contact-->
+          <td>
+            <div>
+              <!--input téléphone-->
+              <input
+                type="text"
+                name="adresse"
+                class="px-2 py-1 mr-4"
+                value="034 11 456 78"
+                readonly
+                required
+              />
+
+              <!--input email-->
+              <input
+                type="text"
+                name="email"
+                class="px-1 py-1 mr-10 text-sm text-blue-500"
+                value="andry.toavina@gmail.com"
+                readonly
+                required
+              />
+            </div>
+          </td>
+
+          <!--adresse-->
+          <td>
+            <input
+              type="text"
+              name="adresse"
+              class="px-1 py-1 mr-4"
+              value="Lot II M 45 Antanimena"
+              readonly
+              required
+            />
+          </td>
+
+          <!--date d'ajout-->
+          <td>
+            <input
+              type="datetime-local"
+              name="dateAjout"
+              class="px-2 py-1 mr-4"
+              readonly
+              required
+            />
+          </td>
+
+          <!--date de mise à jour-->
+          <td>
+            <input
+              type="datetime-local"
+              name="dateMAJ"
+              class="px-2 py-1 mr-4"
+              readonly
+              required
+            />
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

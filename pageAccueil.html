@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accueil - Inscription</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body class="bg-gray-100 font-sans antialiased">
+    <div class="fixed inset-0 z-0 w-full h-full">
+      <img
+        src="/assets/background_clouds.png"
+        alt="Fond nuages"
+        class="w-full h-full object-cover"
+      />
+    </div>
+
+    <main
+      class="relative z-10 container mx-auto min-h-screen flex flex-col items-center justify-center px-4 py-20"
+    >
+      <div class="text-center mb-12">
+        <h1
+          class="text-4xl md:text-5xl font-extralight text-gray-800 drop-shadow-sm"
+        >
+          Accéder au formulaire pour s'inscrire !
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <button
+          id="openModal"
+          class="w-64 sm:w-72 bg-blue-500 hover:bg-blue-600 text-white font-medium p-3 rounded-lg shadow-lg transition-all transform hover:scale-105"
+        >
+          S'inscrire
+        </button>
+
+        <button
+          class="btnGestion w-64 sm:w-72 bg-blue-500 hover:bg-blue-600 text-white font-medium p-3 rounded-lg shadow-lg text-center transition-all transform hover:scale-105"
+        >
+          Gestion des étudiants
+        </button>
+      </div>
+
+      <div
+        id="modal"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden justify-center items-center p-4"
+      >
+        <div
+          class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto relative"
+        >
+          <button
+            id="closeModal"
+            class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-xl font-bold p-2 transition-colors"
+          >
+            ✕
+          </button>
+
+          <div class="mx-auto">
+            <form id="registrationForm" action="" method="POST">
+              <h2
+                class="text-2xl sm:text-3xl font-semibold mb-8 text-center text-gray-700"
+              >
+                Formulaire de renseignement
+              </h2>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label
+                    for="idNom"
+                    class="block text-sm font-medium text-gray-600"
+                    >Nom</label
+                  >
+                  <input
+                    type="text"
+                    id="idNom"
+                    name="nom"
+                    placeholder="Entrez votre nom..."
+                    required
+                    class="w-full mt-1 p-2 rounded-lg border-2 border-dotted border-pink-200 focus:outline-none focus:border-blue-400"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="idPrenom"
+                    class="block text-sm font-medium text-gray-600"
+                    >Prénom</label
+                  >
+                  <input
+                    type="text"
+                    name="prenom"
+                    id="idPrenom"
+                    placeholder="Entrez votre prénom..."
+                    required
+                    class="w-full mt-1 p-2 rounded-lg border-2 border-dotted border-pink-200 focus:outline-none focus:border-blue-400"
+                  />
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <label
+                  for="idDateNais"
+                  class="block text-sm font-medium text-gray-600"
+                  >Date de naissance</label
+                >
+                <input
+                  type="date"
+                  name="dateNais"
+                  id="idDateNais"
+                  required
+                  class="w-full mt-1 p-2 rounded-lg border-2 border-dotted border-pink-200 focus:outline-none focus:border-blue-400"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label
+                    for="idEmail"
+                    class="block text-sm font-medium text-gray-600"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    name="email"
+                    id="idEmail"
+                    placeholder="exemple@email.com"
+                    required
+                    class="w-full mt-1 p-2 rounded-lg border-2 border-dotted border-pink-200 focus:outline-none focus:border-blue-400"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="idTel"
+                    class="block text-sm font-medium text-gray-600"
+                    >Téléphone</label
+                  >
+                  <input
+                    type="tel"
+                    name="tel"
+                    id="idTel"
+                    placeholder="+261..."
+                    required
+                    class="w-full mt-1 p-2 rounded-lg border-2 border-dotted border-pink-200 focus:outline-none focus:border-blue-400"
+                  />
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <label
+                  for="idAdresse"
+                  class="block text-sm font-medium text-gray-600"
+                  >Adresse</label
+                >
+                <input
+                  type="text"
+                  name="adresse"
+                  id="idAdresse"
+                  placeholder="Entrez votre adresse..."
+                  required
+                  class="w-full mt-1 p-2 rounded-lg border-2 border-dotted border-pink-200 focus:outline-none focus:border-blue-400"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                  <label
+                    class="block text-sm font-bold text-gray-700 uppercase tracking-wide"
+                    >Niveau d'étude</label
+                  >
+                  <div
+                    id="idNiveau"
+                    class="w-full p-4 rounded-lg border-2 border-dotted border-pink-200 bg-pink-50/30"
+                  >
+                    <div class="grid grid-cols-2 gap-4">
+                      <div class="flex items-center gap-2">
+                        <input type="checkbox" value="A1" /> <label>A1</label>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <input type="checkbox" value="A2" /> <label>A2</label>
+                      </div>
+                    </div>
+
+                    <div class="mt-4 space-y-3">
+                      <div class="border-t border-pink-100 pt-2">
+                        <p class="text-xs font-bold text-gray-500 mb-1">
+                          Niveaux B
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                          <label class="flex items-center gap-1"
+                            >B1 <input type="checkbox" value="B1L" /><input
+                              type="checkbox"
+                              value="B1H" /><input type="checkbox" value="B1M"
+                          /></label>
+                          <label class="flex items-center gap-1"
+                            >B2 <input type="checkbox" value="B2L" /><input
+                              type="checkbox"
+                              value="B2H" /><input type="checkbox" value="B2M"
+                          /></label>
+                        </div>
+                      </div>
+                      <div class="border-t border-pink-100 pt-2">
+                        <p class="text-xs font-bold text-gray-500 mb-1">
+                          Niveaux C
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                          <label class="flex items-center gap-1"
+                            >C1 <input type="checkbox" value="C1L" /><input
+                              type="checkbox"
+                              value="C1H" /><input type="checkbox" value="C1M"
+                          /></label>
+                          <label class="flex items-center gap-1"
+                            >C2 <input type="checkbox" value="C2L" /><input
+                              type="checkbox"
+                              value="C2H" /><input type="checkbox" value="C2M"
+                          /></label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      class="inline-flex items-center gap-2 cursor-pointer mb-4"
+                    >
+                      <input
+                        type="checkbox"
+                        value="okParamede"
+                        class="w-5 h-5 accent-pink-500"
+                      />
+                      <span class="text-sm font-medium text-gray-600"
+                        >Paramède</span
+                      >
+                    </label>
+
+                    <label
+                      for="idMatricule"
+                      class="block text-sm font-medium text-gray-600"
+                      >Matricule</label
+                    >
+                    <input
+                      type="number"
+                      name="matricule"
+                      id="idMatricule"
+                      placeholder="10282"
+                      class="w-full mt-1 p-2 rounded-lg text-center border-2 border-dotted border-pink-200"
+                    />
+                  </div>
+                </div>
+
+                <div class="space-y-6">
+                  <div class="p-4 bg-gray-50 rounded-lg">
+                    <h3 class="font-bold text-gray-700 mb-2 border-b">
+                      Passeport
+                    </h3>
+                    <div class="space-y-2">
+                      <label class="block text-xs">Numéro</label>
+                      <input
+                        type="text"
+                        name="numPass"
+                        placeholder="Numéro"
+                        class="w-full p-2 text-sm border-2 border-dotted border-pink-200 rounded"
+                      />
+                      <label class="block text-xs">Expiration</label>
+                      <input
+                        type="date"
+                        name="datFinPass"
+                        class="w-full p-2 text-sm border-2 border-dotted border-pink-200 rounded"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="p-4 bg-gray-50 rounded-lg">
+                    <h3 class="font-bold text-gray-700 mb-2 border-b">Copia</h3>
+                    <div class="space-y-2">
+                      <label class="block text-xs">Numéro</label>
+                      <input
+                        type="text"
+                        name="numCop"
+                        placeholder="Numéro"
+                        class="w-full p-2 text-sm border-2 border-dotted border-pink-200 rounded"
+                      />
+                      <label class="block text-xs">Expiration</label>
+                      <input
+                        type="date"
+                        name="datFinCop"
+                        class="w-full p-2 text-sm border-2 border-dotted border-pink-200 rounded"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600"
+                      >CIN</label
+                    >
+                    <input
+                      type="text"
+                      name="numCin"
+                      placeholder="Numéro de CIN"
+                      class="w-full mt-1 p-2 rounded-lg border-2 border-dotted border-pink-200"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row justify-center gap-4 mt-10">
+                <button
+                  type="submit"
+                  class="w-full sm:w-44 py-3 rounded-lg bg-green-500 hover:bg-green-600 text-white font-bold shadow-md transition-colors"
+                >
+                  Soumettre
+                </button>
+                <button
+                  type="reset"
+                  class="w-full sm:w-44 py-3 rounded-lg bg-red-500 hover:bg-red-600 text-white font-bold shadow-md transition-colors"
+                >
+                  Annuler
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

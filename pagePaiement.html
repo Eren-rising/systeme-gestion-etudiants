@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paiement</title>
+  </head>
+  <body class="bg-slate-100 font-mono">
+    <!--navigation entre les pages Accueil / Gérer les étudiants / Liste de paiement-->
+    <div>
+      <h1 class="flex mx-10 my-2 text-gray-400">
+        <a href="/pageAccueil.html">Accueil</a>
+        <a href="/gererEtudiants.html">/Gérer les étudiants</a>
+        <a href="/pageListeEtudiants.html">/Liste des étudiants</a>
+        <span class="text-black cursor-not-allowed">/ [Nom & Prénom]</span>
+      </h1>
+    </div>
+
+    <!--div contenant les informations de transaction à payer / Déjà payer / Reste à payer / -->
+    <div class="grid grid-cols-2 max-md:grid-cols-1 w-full px-10 py-5">
+      <div
+        class="grid col-span-full grid-flow-col px-4 py-4 mb-10 bg-white rounded-md shadow-md shadow-gray-400"
+      >
+        <div>
+          <h1 class="font-mono text-md sm:text-2xl font-bold">
+            Total Frais Scolaires:
+          </h1>
+
+          <input
+            type="text"
+            class="w-32 font-mono text-md sm:text-2xl font-bold text-blue-500"
+            value="550 000"
+            readonly
+          />
+        </div>
+
+        <div>
+          <h1 class="font-mono text-md sm:text-2xl font-bold">
+            Total Déjà Payé:
+          </h1>
+          <input
+            type="text"
+            class="w-32 font-mono text-md sm:text-2xl font-bold text-green-500"
+            value="20 000"
+            readonly
+          />
+        </div>
+
+        <div>
+          <h1 class="font-mono text-md sm:text-2xl font-bold">
+            Reste à Payer:
+          </h1>
+          <input
+            type="text"
+            class="w-32 font-mono text-md sm:text-2xl font-bold text-red-500"
+            value="530 000"
+            readonly
+          />
+        </div>
+      </div>
+
+      <!--div contenant la section de nouvelle enregistrement de paiement-->
+      <div class="px-4 py-4 bg-white rounded-md shadow-md shadow-gray-400">
+        <form action="" method="">
+          <h1 class="mb-4 font-mono text-xl sm:text-2xl font-bold">
+            Enregistrer un Nouveau Paiement
+          </h1>
+
+          <div class="flex flex-wrap justify-between px-10">
+            <div>
+              <label for="idMontant" class="font-mono">Montant à verser</label
+              ><br />
+              <input
+                type="number"
+                id="idMontant"
+                name="montantVerser"
+                class="w-52 max-sm:w-72 py-1 pl-2 border border-black rounded-md"
+              />
+            </div>
+            <div>
+              <label for="idDatePaye" class="font-mono">Date du paiement</label
+              ><br />
+              <input
+                type="datetime-local"
+                id="idDatePaye"
+                name="datePaye"
+                class="w-52 max-sm:w-72 py-1 pl-2 border border-black rounded-md"
+              />
+            </div>
+          </div>
+
+          <div class="mt-5 mb-5 ml-10">
+            <label for="idModePaye" class="font-mono">Mode de paiement</label
+            ><br />
+            <select
+              name="menuModePaye"
+              id="idModePaye"
+              class="w-52 max-sm:w-72 py-1 pl-2 border border-black rounded-md"
+            >
+              <option value="SELECTIONNER" class="font-mono">
+                SELECTIONNER
+              </option>
+              <option value="Espèces" class="font-mono">Espèces</option>
+              <option value="Virement" class="font-mono">Virement</option>
+              <option value="Chèque" class="font-mono">Chèque</option></select
+            ><br />
+          </div>
+
+          <div class="mb-5 ml-10">
+            <label for="idNote" class="font-mono">Référence/Notes</label><br />
+            <textarea
+              name="note"
+              id="idNote"
+              rows="3"
+              placeholder="VR-417545 ..."
+              class="w-full max-w-[620px] px-2 py-2 border border-black rounded-md block"
+            ></textarea>
+          </div>
+
+          <div class="grid font-mono">
+            <button
+              type="submit"
+              class="py-2 mb-3 bg-blue-400 rounded-md hover:bg-blue-500"
+            >
+              Valider le Paiement
+            </button>
+            <button
+              type="reset"
+              class="py-2 mb-5 bg-red-400 rounded-md hover:bg-red-500"
+            >
+              Annuler
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!--div contenant la section historique des transaction-->
+      <div>
+        <h1 class="mt-10 text-center">Historique des transactions</h1>
+        <div
+          class="w-[70%] max-h-[50vh] mx-auto mt-2 mb-10 overflow-x-auto font-mono text-xs font-light rounded-md"
+        >
+          <table class="min-w-full min-h-full text-left">
+            <tr class="h-10 px-10 table-fixed bg-slate-200 text-black">
+              <th class="w-28 pl-5 pr-6">Date</th>
+              <th class="w-28 pr-6">Montant</th>
+              <th class="w-28 pr-6">Mode</th>
+              <th class="w-44 pr-10">Références</th>
+              <th class="w-44 pr-10 text-center">Actions</th>
+            </tr>
+
+            <tr class="py-5">
+              <td class="w-28 py-5 pl-5 pr-3">
+                <input
+                  type="datetime-local"
+                  id="idDateHistorique"
+                  class="px-2 py-2"
+                />
+              </td>
+              <td class="px-2 py-2">1 200</td>
+              <td class="px-2 py-2">chèque</td>
+              <td class="px-2 py-2">VR-417545</td>
+              <td class="flex py-2 pr-3">
+                <button
+                  type="button"
+                  class="w-10 h-9 ml-4 px-2 bg-yellow-400 hover:bg-yellow-500"
+                >
+                  <img src="/assets/print.svg" class="w-3 mx-auto" />
+                </button>
+
+                <button class="w-10 h-9 ml-4 px-2 bg-red-400 hover:bg-red-500">
+                  <img src="/assets/trash-can.svg" class="w-3 mx-auto" />
+                </button>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
